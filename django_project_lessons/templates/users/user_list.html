@@ -1,0 +1,14 @@
+<h1>Люди</h1>
+
+<ul>
+    {% for i in users %}
+    <li>
+        <h2>Имя: {{ i.username }}</h2>
+    </li>
+    {% endfor %}
+</ul>
+
+<form action="{% url 'logout' %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="logout-btn">Выйти</button>
+</form>
